@@ -3,19 +3,20 @@ import { Link } from 'react-router-dom'
 import { Initialer } from '../Merker.jsx'
 import Samtaleforslag from './Samtaleforslag.jsx'
 import { useData } from '../../data/useData.js'
+import { VENTER } from '../../data/utsendelser.js'
 import { dagerSiden } from '../../utils/dato.js'
 
-const KRITISK_DAGER = 40
 const OVERGANG_MS = 300
 
-function SidenKontakt({ skaper }) {
+// Rød når skaperen har passert grensen for inaktiv (Innstillinger → Oppfølging).
+function SidenKontakt({ skaper, grense }) {
   if (skaper.dager === null) {
     return <span className="text-xs font-medium text-tomato-600">Ingen kontakt ennå</span>
   }
   const tekst = dagerSiden(skaper.sisteKontakt)
   return (
     <span
-      className={`text-xs ${skaper.dager > KRITISK_DAGER ? 'font-medium text-tomato-600' : 'text-bark-700'}`}
+      className={`text-xs ${skaper.dager > grense ? 'font-medium text-tomato-600' : 'text-bark-700'}`}
     >
       {tekst.charAt(0).toUpperCase() + tekst.slice(1)}
     </span>
@@ -23,7 +24,7 @@ function SidenKontakt({ skaper }) {
 }
 
 function OppfolgingListe({ skapere }) {
-  const { notater, sendinger, leggTilNotat } = useData()
+  const { notater, utsendelser, leggTilNotat, innstillinger } = useData()
   const [aapenId, setAapenId] = useState(null)
   const [forsvinner, setForsvinner] = useState([])
   const tidtakere = useRef([])
@@ -50,8 +51,8 @@ function OppfolgingListe({ skapere }) {
         const sisteNotat = notater
           .filter((n) => n.skaperId === s.id)
           .sort((a, b) => b.dato.localeCompare(a.dato))[0]
-        const sending = sendinger
-          .filter((x) => x.skaperId === s.id && x.status === 'Sendt')
+        const sending = utsendelser
+          .filter((x) => x.skaperId === s.id && x.status === VENTER)
           .sort((a, b) => b.sendtDato.localeCompare(a.sendtDato))[0]
 
         return (
@@ -72,7 +73,7 @@ function OppfolgingListe({ skapere }) {
                     <Initialer navn={s.navn} className="size-9 shrink-0 text-sm" />
                     <span className="min-w-0">
                       <span className="block truncate font-medium">{s.navn}</span>
-                      <SidenKontakt skaper={s} />
+                      <SidenKontakt skaper={s} grense={innstillinger.inaktivEtterDager} />
                     </span>
                   </Link>
                   <button

@@ -4,11 +4,15 @@ import { felt, primaerKnapp, sekundaerKnapp, smaaKort } from '../stil.js'
 import { PLATTFORMER } from '../../data/innhold.js'
 import { formaterDato, iDag } from '../../utils/dato.js'
 
+const MAKS_VIST = 5
+
 const tomtSkjema = () => ({ tittel: '', plattform: PLATTFORMER[0], dato: iDag(), lenke: '' })
 
 function InnholdSeksjon({ innhold, onLeggTil }) {
   const [visSkjema, setVisSkjema] = useState(false)
   const [skjema, setSkjema] = useState(tomtSkjema)
+  const [visAlle, setVisAlle] = useState(false)
+  const synlige = visAlle ? innhold : innhold.slice(0, MAKS_VIST)
 
   const sett = (navn) => (e) => setSkjema((s) => ({ ...s, [navn]: e.target.value }))
 
@@ -77,7 +81,7 @@ function InnholdSeksjon({ innhold, onLeggTil }) {
 
       {innhold.length > 0 ? (
         <ul className="space-y-3">
-          {innhold.map((i) => (
+          {synlige.map((i) => (
             <li key={i.id} className={smaaKort}>
               <p className="font-medium">{i.tittel}</p>
               <p className="mt-0.5 text-xs text-bark-700">
@@ -96,6 +100,16 @@ function InnholdSeksjon({ innhold, onLeggTil }) {
         </ul>
       ) : (
         <p className="text-sm text-bark-700">Ingen innhold registrert ennå.</p>
+      )}
+
+      {innhold.length > MAKS_VIST && (
+        <button
+          type="button"
+          onClick={() => setVisAlle((v) => !v)}
+          className="mt-3 text-sm font-medium text-malt-600 hover:underline"
+        >
+          {visAlle ? 'Vis færre' : `Vis alle (${innhold.length})`}
+        </button>
       )}
     </Seksjon>
   )

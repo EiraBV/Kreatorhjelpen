@@ -4,7 +4,7 @@ import { Initialer } from '../components/Merker.jsx'
 import { primaerKnapp, sekundaerKnapp } from '../components/stil.js'
 import NotaterSeksjon from '../components/profil/NotaterSeksjon.jsx'
 import InnholdSeksjon from '../components/profil/InnholdSeksjon.jsx'
-import SendingerSeksjon from '../components/profil/SendingerSeksjon.jsx'
+import UtsendelserSeksjon from '../components/profil/UtsendelserSeksjon.jsx'
 import InfoKolonne from '../components/profil/InfoKolonne.jsx'
 import { useData } from '../data/useData.js'
 
@@ -35,8 +35,10 @@ function SkaperProfil() {
   const notater = data.notater
     .filter((n) => n.skaperId === skaper.id)
     .sort((a, b) => b.dato.localeCompare(a.dato))
-  const innhold = data.innhold.filter((i) => i.skaperId === skaper.id)
-  const sendinger = data.sendinger.filter((s) => s.skaperId === skaper.id)
+  const innhold = data.innhold
+    .filter((i) => i.skaperId === skaper.id)
+    .sort((a, b) => b.dato.localeCompare(a.dato))
+  const utsendelser = data.utsendelser.filter((u) => u.skaperId === skaper.id)
 
   function fokuserNotat() {
     notatFelt.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -65,9 +67,11 @@ function SkaperProfil() {
               </button>
             </div>
           </div>
-          <p className="mt-1 text-bark-700">
-            «{skaper.kallenavn}» · {skaper.rolle}
-          </p>
+          {(skaper.kallenavn || skaper.rolle) && (
+            <p className="mt-1 text-bark-700">
+              {[skaper.kallenavn && `«${skaper.kallenavn}»`, skaper.rolle].filter(Boolean).join(' · ')}
+            </p>
+          )}
         </div>
       </header>
 
@@ -82,7 +86,12 @@ function SkaperProfil() {
             innhold={innhold}
             onLeggTil={(nytt) => data.leggTilInnhold(skaper.id, nytt)}
           />
-          <SendingerSeksjon sendinger={sendinger} />
+          <UtsendelserSeksjon
+            utsendelser={utsendelser}
+            onLeggTil={(ny) => data.leggTilUtsendelse(skaper.id, ny)}
+            onMottatt={data.markerInnholdMottatt}
+            onAngre={data.markerVenter}
+          />
         </div>
         <InfoKolonne skaper={skaper} />
       </div>

@@ -28,7 +28,7 @@ function OversiktSok() {
   const q = sok.trim().toLowerCase()
   const treffSkapere = q
     ? skapere
-        .filter((s) => [s.navn, s.kallenavn, s.rolle].some((f) => f.toLowerCase().includes(q)))
+        .filter((s) => [s.navn, s.kallenavn, s.rolle].some((f) => f?.toLowerCase().includes(q)))
         .slice(0, MAKS_PER_GRUPPE)
     : []
   const treffIdeer = q
@@ -70,9 +70,11 @@ function OversiktSok() {
                         <Initialer navn={s.navn} className="size-8 text-xs" />
                         <span className="min-w-0">
                           <span className="block truncate font-medium">{s.navn}</span>
-                          <span className="block truncate text-xs text-bark-700">
-                            «{s.kallenavn}» · {s.rolle}
-                          </span>
+                          {(s.kallenavn || s.rolle) && (
+                            <span className="block truncate text-xs text-bark-700">
+                              {[s.kallenavn && `«${s.kallenavn}»`, s.rolle].filter(Boolean).join(' · ')}
+                            </span>
+                          )}
                         </span>
                       </Link>
                     </li>

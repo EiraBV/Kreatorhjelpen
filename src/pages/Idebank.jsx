@@ -11,7 +11,7 @@ import { useData } from '../data/useData.js'
 const ANTALL_NYE = 4
 
 function Idebank() {
-  const { skapere, ideer, setIdeer } = useData()
+  const { skapere, ideer, leggTilIdeer, oppdaterIde } = useData()
   const [kategori, setKategori] = useState('Alle')
   const [sok, setSok] = useState('')
   const [fane, setFane] = useState('alle')
@@ -25,17 +25,13 @@ function Idebank() {
     (i) => !brukteIder.has(i.id) && (kategori === 'Alle' || i.kategori === kategori),
   )
 
-  function oppdater(id, endring) {
-    setIdeer((liste) => liste.map((i) => (i.id === id ? { ...i, ...endring } : i)))
-  }
-
   function generer() {
     setGenererer(true)
     tidtaker.current = setTimeout(() => {
       const nye = tilgjengelige
         .slice(0, ANTALL_NYE)
         .map((i) => ({ ...i, lagret: false, skjult: false, ny: true }))
-      setIdeer((liste) => [...nye, ...liste])
+      leggTilIdeer(nye)
       setGenererer(false)
     }, 1500)
   }
@@ -111,8 +107,8 @@ function Idebank() {
               key={i.id}
               ide={i}
               skapere={skapere}
-              onOppdater={(endring) => oppdater(i.id, endring)}
-              onSkjul={(grunn) => oppdater(i.id, { skjult: true, skjultGrunn: grunn, ny: false })}
+              onOppdater={(endring) => oppdaterIde(i.id, endring)}
+              onSkjul={(grunn) => oppdaterIde(i.id, { skjult: true, skjultGrunn: grunn, ny: false })}
             />
           ))}
         </div>
