@@ -1,6 +1,29 @@
 // Prototypedata – ingen backend. Erstatt med ekte navn ved behov.
+// «sisteKontakt» er relativ til i dag, så oversikten alltid har en blanding av
+// nylige og gamle kontakter, og kontakthistorikken (historikk.js) henger sammen.
 
-export const STATUSER = ['Aktiv', 'Prøveperiode', 'Inaktiv']
+import { datoDagerSiden } from '../utils/dato.js'
+
+export const NY_STATUS = 'Ny'
+export const STATUSER = [NY_STATUS, 'Aktiv', 'Prøveperiode', 'Inaktiv']
+export const PLATTFORMER = ['Instagram', 'TikTok', 'YouTube', 'Annet']
+
+const PROFILADRESSE = {
+  Instagram: (b) => `https://instagram.com/${b}`,
+  TikTok: (b) => `https://tiktok.com/@${b}`,
+  YouTube: (b) => `https://youtube.com/@${b}`,
+}
+
+// Lager en kanal fra skjemaet. Godtar både en hel lenke og et brukernavn (med eller uten @).
+// For «Annet» uten lenke lagres bare teksten.
+export function lagKanal(plattform, brukernavn) {
+  const verdi = brukernavn.trim()
+  if (/^https?:\/\//i.test(verdi)) return { plattform, lenke: verdi }
+  const navn = verdi.replace(/^@/, '')
+  const adresse = PROFILADRESSE[plattform]
+  return adresse ? { plattform, lenke: adresse(navn), brukernavn: `@${navn}` } : { plattform, brukernavn: verdi }
+}
+
 export const KATEGORIER = ['Brygging', 'Pizza', 'BBQ']
 
 export const skapere = [
@@ -11,8 +34,7 @@ export const skapere = [
     rolle: 'Hjemmebrygger',
     status: 'Aktiv',
     kategorier: ['Brygging'],
-    sisteKontakt: '2026-10-28',
-    antallPublisert: 24,
+    sisteKontakt: datoDagerSiden(2),
     epost: 'martin.holm@example.no',
     telefon: '912 34 567',
     kanaler: [
@@ -33,8 +55,7 @@ export const skapere = [
     rolle: 'Pizzabaker',
     status: 'Aktiv',
     kategorier: ['Pizza'],
-    sisteKontakt: '2026-10-30',
-    antallPublisert: 17,
+    sisteKontakt: datoDagerSiden(6),
     epost: 'ingrid@example.no',
     telefon: '934 56 781',
     kanaler: [
@@ -55,8 +76,7 @@ export const skapere = [
     rolle: 'Grillmester',
     status: 'Prøveperiode',
     kategorier: ['BBQ'],
-    sisteKontakt: '2026-10-21',
-    antallPublisert: 3,
+    sisteKontakt: datoDagerSiden(19),
     epost: 'jonas.berg@example.no',
     telefon: '958 12 340',
     kanaler: [{ plattform: 'Facebook', lenke: 'https://facebook.com/roykjonas' }],
@@ -71,8 +91,7 @@ export const skapere = [
     rolle: 'Bryggeriskribent',
     status: 'Aktiv',
     kategorier: ['Brygging', 'BBQ'],
-    sisteKontakt: '2026-10-15',
-    antallPublisert: 31,
+    sisteKontakt: datoDagerSiden(44),
     epost: 'sara@maltsara.example.no',
     telefon: '976 54 321',
     kanaler: [
@@ -94,8 +113,7 @@ export const skapere = [
     rolle: 'Matskaper',
     status: 'Inaktiv',
     kategorier: ['Pizza', 'BBQ'],
-    sisteKontakt: '2026-07-02',
-    antallPublisert: 9,
+    sisteKontakt: datoDagerSiden(148),
     epost: 'erik.nygard@example.no',
     telefon: '481 23 456',
     kanaler: [{ plattform: 'YouTube', lenke: 'https://youtube.com/@steinovnen' }],
@@ -110,8 +128,7 @@ export const skapere = [
     rolle: 'Videoskaper',
     status: 'Prøveperiode',
     kategorier: ['Brygging', 'Pizza'],
-    sisteKontakt: '2026-11-01',
-    antallPublisert: 2,
+    sisteKontakt: datoDagerSiden(0),
     epost: 'nora.dahl@example.no',
     telefon: '402 98 765',
     kanaler: [

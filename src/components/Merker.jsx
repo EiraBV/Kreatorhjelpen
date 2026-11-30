@@ -1,8 +1,10 @@
 const statusStil = {
+  Ny: 'bg-bark-800/10 text-bark-800',
   Aktiv: 'bg-hops-600/15 text-hops-600',
   Prøveperiode: 'bg-malt-500/20 text-malt-600',
   Inaktiv: 'bg-bark-300/40 text-bark-700',
-  Sendt: 'bg-malt-500/20 text-malt-600',
+  'Venter på innhold': 'bg-malt-500/20 text-malt-600',
+  'Innhold mottatt': 'bg-hops-600/15 text-hops-600',
 }
 
 export function StatusMerke({ status }) {
@@ -11,6 +13,19 @@ export function StatusMerke({ status }) {
       className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${statusStil[status]}`}
     >
       {status}
+    </span>
+  )
+}
+
+// Antall dager en utsendelse har ventet. Rød når den har ventet lenge.
+export function VentetidMerke({ dager, lenge, children }) {
+  return (
+    <span
+      className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+        lenge ? 'bg-tomato-600/15 text-tomato-600' : 'bg-malt-500/20 text-malt-600'
+      }`}
+    >
+      {children ?? `${dager} d`}
     </span>
   )
 }
@@ -39,9 +54,12 @@ export function KategoriMerke({ kategori }) {
 
 export function Initialer({ navn, className = 'size-11' }) {
   const initialer = navn
-    .split(' ')
+    .trim()
+    .split(/\s+/)
     .map((d) => d[0])
     .join('')
+    .slice(0, 3)
+    .toUpperCase()
 
   return (
     <div

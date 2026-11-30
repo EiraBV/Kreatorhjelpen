@@ -1,13 +1,11 @@
-// De siste seks ukene, eldst først. Tallene er faste for prototypen.
-// Trender som går igjen over flere uker har samme id, så «Gjør om til idé»
-// husker at den allerede er lagt i Idébanken. «kilde» er navnet i kilder.js.
+// Trender for de siste seks ukene, eldst først. Siste element er inneværende
+// uke, det før forrige uke osv. – ukene regnes ut fra dagens dato i
+// utils/trender.js. Trender som går igjen over flere uker har samme id, så
+// «Gjør om til idé» husker at den allerede er lagt i Idébanken. «kilde» er
+// navnet i kilder.js.
 
-export const uker = [
+export const trendUker = [
   {
-    uke: 40,
-    start: '2026-09-28',
-    slutt: '2026-10-04',
-    tall: { kontakter: 5, innhold: 3, nyeIdeer: 4, lagredeIdeer: 1 },
     trender: [
       { id: 401, tittel: 'Oktoberfest hjemme', kategori: 'Brygging', plattform: 'Instagram', beskrivelse: 'Bilder av hjemmebrygget märzen og bord dekket med pretzels og pølser. Mye fokus på utstyr og stemning.', utvikling: 'Stigende', kilde: 'Hjemmebryggerforum' },
       { id: 402, tittel: 'Pizza med skogsopp', kategori: 'Pizza', plattform: 'Instagram', beskrivelse: 'Kantarell og traktkantarell fra soppturen rett på pizzaen, gjerne med hvit bunn og timian.', utvikling: 'Ny', kilde: 'Steinovnsklubben' },
@@ -16,10 +14,6 @@ export const uker = [
     ],
   },
   {
-    uke: 41,
-    start: '2026-10-05',
-    slutt: '2026-10-11',
-    tall: { kontakter: 7, innhold: 5, nyeIdeer: 3, lagredeIdeer: 2 },
     trender: [
       { id: 411, tittel: 'Brygging med fersk humle', kategori: 'Brygging', plattform: 'YouTube', beskrivelse: 'Humlesesongen er over, og flere viser hvordan de bruker nyhøstet humle fra egen hage.', utvikling: 'Stigende', kilde: 'Hjemmebryggerforum' },
       { id: 402, tittel: 'Pizza med skogsopp', kategori: 'Pizza', plattform: 'Instagram', beskrivelse: 'Fortsatt populært mens soppsesongen varer. Flere kombinerer sopp med karamellisert løk.', utvikling: 'Stabil', kilde: 'Steinovnsklubben' },
@@ -29,10 +23,6 @@ export const uker = [
     ],
   },
   {
-    uke: 42,
-    start: '2026-10-12',
-    slutt: '2026-10-18',
-    tall: { kontakter: 4, innhold: 6, nyeIdeer: 5, lagredeIdeer: 2 },
     trender: [
       { id: 421, tittel: 'Mørkt høstøl og stout', kategori: 'Brygging', plattform: 'Instagram', beskrivelse: 'Mørke ølstiler med kaffe- og sjokoladetoner. Mange viser fram fargen i glasset ved peisen.', utvikling: 'Stigende', kilde: '#juleøl' },
       { id: 422, tittel: 'Gresskarpizza', kategori: 'Pizza', plattform: 'Instagram', beskrivelse: 'Bakt gresskar, salvie og geitost på pizza. Mye fargerike bilder fra steinovnen.', utvikling: 'Ny', kilde: 'Steinovnsklubben' },
@@ -41,10 +31,6 @@ export const uker = [
     ],
   },
   {
-    uke: 43,
-    start: '2026-10-19',
-    slutt: '2026-10-25',
-    tall: { kontakter: 8, innhold: 4, nyeIdeer: 7, lagredeIdeer: 3 },
     trender: [
       { id: 1, tittel: 'Juleøl brygget hjemme', kategori: 'Brygging', plattform: 'YouTube', beskrivelse: 'De første juleølene settes nå, så de rekker å modne til jul. Mange deler krydderlister og tidsplaner.', utvikling: 'Ny', kilde: 'Hjemmebryggerforum' },
       { id: 421, tittel: 'Mørkt høstøl og stout', kategori: 'Brygging', plattform: 'Instagram', beskrivelse: 'Mørke ølstiler holder seg godt mens kveldene blir lengre.', utvikling: 'Stabil', kilde: '#juleøl' },
@@ -54,10 +40,6 @@ export const uker = [
     ],
   },
   {
-    uke: 44,
-    start: '2026-10-26',
-    slutt: '2026-11-01',
-    tall: { kontakter: 6, innhold: 6, nyeIdeer: 6, lagredeIdeer: 1 },
     trender: [
       { id: 1, tittel: 'Juleøl brygget hjemme', kategori: 'Brygging', plattform: 'YouTube', beskrivelse: 'Flere deler oppskrifter på mørke juleøl med krydder som kanel og stjerneanis.', utvikling: 'Stigende', kilde: 'Hjemmebryggerforum' },
       { id: 431, tittel: 'Halloween-pizza', kategori: 'Pizza', plattform: 'TikTok', beskrivelse: 'Toppen nås i halloween-helgen, med mange klipp fra pizzakvelder med barna.', utvikling: 'Stabil', kilde: 'Steinovnsklubben' },
@@ -67,10 +49,6 @@ export const uker = [
     ],
   },
   {
-    uke: 45,
-    start: '2026-11-02',
-    slutt: '2026-11-08',
-    tall: { kontakter: 9, innhold: 4, nyeIdeer: 6, lagredeIdeer: 3 },
     trender: [
       { id: 1, tittel: 'Juleøl brygget hjemme', kategori: 'Brygging', plattform: 'YouTube', beskrivelse: 'Flere deler oppskrifter på mørke juleøl med krydder som kanel og stjerneanis. Rommet for å vise tid og tålmodighet er stort.', utvikling: 'Stigende', kilde: 'Hjemmebryggerforum' },
       { id: 2, tittel: 'Etiketter til juleølet', kategori: 'Brygging', plattform: 'Instagram', beskrivelse: 'Hjemmelagde etiketter og gavepakking av flasker. Et godt alternativ der ølet selv ikke står i sentrum.', utvikling: 'Ny', kilde: '#juleøl' },
